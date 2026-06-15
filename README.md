@@ -27,15 +27,13 @@
 | 롯데리아 (Lotteria) | You can eat burgers here. / You can drink soda too. | You can eat burgers and fries here. / You can order a meal set. | You can enjoy juicy burgers and crispy fries. / You can order a combo meal with a drink. |
 | 맘스터치 (Mom's Touch) | You can eat chicken burgers here. / You can eat fried chicken too. | You can eat tasty chicken burgers here. / You can share fried chicken with friends. | You can enjoy crispy chicken burgers here. / You can share a bucket of fried chicken. |
 | 써브웨이 (Subway) | You can eat sandwiches here. / You can pick your bread and vegetables. | You can make your own sandwich here. / You can choose fresh vegetables and sauce. | You can customize your own sandwich here. / You can select fresh vegetables and tasty sauces. |
-| 우정 (Woojung) ※ | You can eat Korean food here. / You can have a warm meal. | You can eat tasty Korean dishes here. / You can enjoy a warm meal with rice. | You can enjoy home-style Korean dishes here. / You can have a hearty meal with side dishes. |
+| 우정 (Woojung, 김치볶음밥·돌솥비빔밥) | You can eat kimchi fried rice here. / You can eat hot pot bibimbap too. | You can eat tasty kimchi fried rice here. / You can enjoy warm bibimbap in a stone pot. | You can enjoy savory kimchi fried rice here. / You can have sizzling bibimbap in a hot stone pot. |
 | 맛나집 (Matnajip) | You can eat yummy food here. / You can try Korean snacks. | You can eat delicious Korean food here. / You can try local snacks too. | You can savor delicious local dishes here. / You can taste popular Korean street snacks. |
 | 지에스25 (GS25) | You can buy snacks and drinks here. / You can get water and ice cream. | You can buy snacks, drinks, and lunch boxes. / You can pay your bills here too. | You can grab snacks, drinks, and quick meals. / You can use the ATM and pay bills here. |
 | 명랑시대쌀핫도그 (Rice Hot Dog) | You can eat hot dogs here. / You can add sugar on top. | You can eat crispy rice hot dogs. / You can choose cheese or sausage inside. | You can enjoy crispy rice corn dogs here. / You can pick cheese, sausage, or potato inside. |
 | 빨봉분식 (Ppalbong Bunsik) | You can eat tteokbokki here. / You can eat hot snacks. | You can eat spicy tteokbokki here. / You can try fried snacks too. | You can enjoy spicy tteokbokki and fried snacks. / You can try popular Korean street food here. |
 | 대단한탕후루 (Tanghulu) | You can eat sweet fruit candy here. / You can try tanghulu. | You can eat sweet and crunchy tanghulu. / You can choose your favorite fruit. | You can enjoy sweet, crunchy candied fruit. / You can pick from many fresh fruits. |
 | 배스킨라빈스 (Baskin Robbins) | You can eat ice cream here. / You can pick many flavors. | You can eat ice cream with many flavors. / You can buy an ice cream cake. | You can enjoy many delicious ice cream flavors. / You can order an ice cream cake for parties. |
-
-> ※ **우정 덕천점**은 업종이 확실치 않아 '한식 식당'으로 가정해 작성했습니다. 실제 업종이 다르면 알려주세요. 바로 문장을 고쳐 드리겠습니다.
 
 ## 확인해서 수정할 부분
 - 각 가게의 **덕천역 출구 번호와 도보 시간**은 예시값입니다. 실제 위치로 한 번 확인 후 수정해 주세요.
