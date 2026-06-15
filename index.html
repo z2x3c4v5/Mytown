@@ -67,6 +67,7 @@
     display:inline-block; align-self:flex-start; font-size:.74rem; font-weight:700;
     background:#fff0e6; color:var(--pri); padding:3px 10px; border-radius:999px; margin-bottom:10px;
   }
+  .tag.extra{background:#e6fbef; color:#2f9e57;}
   .dir{
     font-size:.82rem; color:var(--soft); background:#f4f8ff; border-radius:10px;
     padding:8px 10px; margin-bottom:12px;
@@ -179,7 +180,16 @@ const DICT = {
   "candy":"사탕","crunchy":"바삭한","candied":"설탕에 졸인","flavors":"맛 / 종류","flavor":"맛",
   "cake":"케이크","parties":"파티",
   "kimchi":"김치","bibimbap":"비빔밥","pot":"솥 / 냄비","stone":"돌",
-  "sizzling":"지글지글한","savory":"고소한 / 짭짤한"
+  "sizzling":"지글지글한","savory":"고소한 / 짭짤한",
+  "run":"달리다","play":"놀다","ride":"타다","bike":"자전거","games":"게임 / 놀이",
+  "grass":"잔디","exercise":"운동하다","outside":"밖에서","air":"공기","path":"길 / 산책로",
+  "read":"읽다","books":"책들","book":"책","borrow":"빌리다","quietly":"조용히",
+  "study":"공부하다","interesting":"흥미로운","do":"하다","homework":"숙제",
+  "cookies":"쿠키","soft":"부드러운","freshly":"갓 (만든)","baked":"구운","pastries":"빵 / 페이스트리",
+  "cakes":"케이크들","see":"보다","animals":"동물들","pet":"반려동물","cats":"고양이들","watch":"보다",
+  "movies":"영화들","popcorn":"팝콘","big":"큰","screen":"화면 / 스크린","exciting":"신나는",
+  "huge":"거대한","cold":"차가운","jump":"점프하다","slides":"미끄럼틀","ball":"공","pool":"풀장",
+  "blocks":"블록","safely":"안전하게","lots":"아주 많이"
 };
 
 /* ============ 가게 데이터 ============ */
@@ -272,7 +282,43 @@ const SHOPS = [
    dir:"덕천중앙로 큰길가, <b>도보 약 4분</b>",
    beginner:["You can eat ice cream here.","You can pick many flavors."],
    intermediate:["You can eat ice cream with many flavors.","You can buy an ice cream cake."],
-   advanced:["You can enjoy many delicious ice cream flavors.","You can order an ice cream cake for parties."]}
+   advanced:["You can enjoy many delicious ice cream flavors.","You can order an ice cream cake for parties."]},
+
+  {emoji:"🏞️", ko:"공원 / 놀이터", en:"Park / Playground", type:"➕ 추가 장소", group:"extra",
+   dir:"우리 동네 공원 위치를 적어 보세요",
+   beginner:["You can run and play here.","You can ride a bike too."],
+   intermediate:["You can play games with your friends.","You can run on the grass and ride a bike."],
+   advanced:["You can play games and exercise outside.","You can enjoy fresh air and ride a bike on the path."]},
+
+  {emoji:"📚", ko:"도서관", en:"Library", type:"➕ 추가 장소", group:"extra",
+   dir:"우리 동네 도서관 위치를 적어 보세요",
+   beginner:["You can read many books here.","You can borrow books too."],
+   intermediate:["You can read fun books quietly here.","You can borrow books and study."],
+   advanced:["You can read interesting books quietly.","You can borrow books and do your homework."]},
+
+  {emoji:"🥐", ko:"빵집 / 베이커리", en:"Bakery", type:"➕ 추가 장소", group:"extra",
+   dir:"우리 동네 빵집 위치를 적어 보세요",
+   beginner:["You can buy bread here.","You can eat sweet cake too."],
+   intermediate:["You can buy fresh bread and cookies.","You can eat soft cake here."],
+   advanced:["You can buy freshly baked bread and pastries.","You can choose soft cakes and sweet cookies."]},
+
+  {emoji:"🐶", ko:"펫샵 / 동물용품점", en:"Pet Shop", type:"➕ 추가 장소", group:"extra",
+   dir:"우리 동네 펫샵 위치를 적어 보세요",
+   beginner:["You can see cute animals here.","You can buy pet food too."],
+   intermediate:["You can see cute dogs and cats here.","You can buy toys for your pet."],
+   advanced:["You can watch adorable animals here.","You can buy food and toys for your pet."]},
+
+  {emoji:"🎬", ko:"영화관", en:"Movie Theater", type:"➕ 추가 장소", group:"extra",
+   dir:"우리 동네 영화관 위치를 적어 보세요",
+   beginner:["You can watch movies here.","You can eat popcorn too."],
+   intermediate:["You can watch fun movies on a big screen.","You can eat popcorn and drink soda."],
+   advanced:["You can watch exciting movies on a huge screen.","You can enjoy popcorn and cold drinks."]},
+
+  {emoji:"🎈", ko:"키즈카페", en:"Kids Café", type:"➕ 추가 장소", group:"extra",
+   dir:"우리 동네 키즈카페 위치를 적어 보세요",
+   beginner:["You can play fun games here.","You can run and jump too."],
+   intermediate:["You can play on slides and in the ball pool.","You can run, jump, and have fun."],
+   advanced:["You can enjoy slides, blocks, and games here.","You can play safely and have lots of fun."]}
 ];
 
 /* ============ 렌더링 ============ */
@@ -303,7 +349,7 @@ function render(){
       <div class="emoji">${s.emoji}</div>
       <h3>${s.ko}</h3>
       <div class="en">${s.en}</div>
-      <span class="tag">${s.type}</span>
+      <span class="tag${s.group==='extra'?' extra':''}">${s.type}</span>
       <div class="dir">📍 ${s.dir}</div>
       <div class="sentences"></div>`;
     const box = card.querySelector(".sentences");

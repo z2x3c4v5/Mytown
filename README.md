@@ -35,5 +35,16 @@
 | 대단한탕후루 (Tanghulu) | You can eat sweet fruit candy here. / You can try tanghulu. | You can eat sweet and crunchy tanghulu. / You can choose your favorite fruit. | You can enjoy sweet, crunchy candied fruit. / You can pick from many fresh fruits. |
 | 배스킨라빈스 (Baskin Robbins) | You can eat ice cream here. / You can pick many flavors. | You can eat ice cream with many flavors. / You can buy an ice cream cake. | You can enjoy many delicious ice cream flavors. / You can order an ice cream cake for parties. |
 
+### ➕ 초등학생 관심 추가 장소 (상호 없이 일반 가게/장소로)
+
+| 장소 | 초급 | 중급 | 고급 |
+|---|---|---|---|
+| 공원 / 놀이터 (Park) | You can run and play here. / You can ride a bike too. | You can play games with your friends. / You can run on the grass and ride a bike. | You can play games and exercise outside. / You can enjoy fresh air and ride a bike on the path. |
+| 도서관 (Library) | You can read many books here. / You can borrow books too. | You can read fun books quietly here. / You can borrow books and study. | You can read interesting books quietly. / You can borrow books and do your homework. |
+| 빵집 (Bakery) | You can buy bread here. / You can eat sweet cake too. | You can buy fresh bread and cookies. / You can eat soft cake here. | You can buy freshly baked bread and pastries. / You can choose soft cakes and sweet cookies. |
+| 펫샵 (Pet Shop) | You can see cute animals here. / You can buy pet food too. | You can see cute dogs and cats here. / You can buy toys for your pet. | You can watch adorable animals here. / You can buy food and toys for your pet. |
+| 영화관 (Movie Theater) | You can watch movies here. / You can eat popcorn too. | You can watch fun movies on a big screen. / You can eat popcorn and drink soda. | You can watch exciting movies on a huge screen. / You can enjoy popcorn and cold drinks. |
+| 키즈카페 (Kids Café) | You can play fun games here. / You can run and jump too. | You can play on slides and in the ball pool. / You can run, jump, and have fun. | You can enjoy slides, blocks, and games here. / You can play safely and have lots of fun. |
+
 ## 확인해서 수정할 부분
 - 각 가게의 **덕천역 출구 번호와 도보 시간**은 예시값입니다. 실제 위치로 한 번 확인 후 수정해 주세요.
