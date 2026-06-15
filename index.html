@@ -3,406 +3,453 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>우리 동네 영어 가이드 | Our Town English Guide (덕천)</title>
+<title>친구에게 제안하기 · Let's Speak English!</title>
 <style>
   :root{
-    --bg:#fff7ef; --card:#ffffff; --ink:#2b2440; --soft:#6b6480;
-    --pri:#ff6b6b; --pri2:#ffa94d; --accent:#4dabf7; --line:#f0e6dd;
-    --green:#51cf66;
+    --pri:#6c5ce7; --pri-d:#5b4bd6; --ink:#2b2440; --soft:#8b86a3; --line:#ece9f5;
+    --good:#37b24d; --good-bg:#eafaf0; --sorry:#f06595; --sorry-bg:#fff0f5;
+    --warn:#ffa400;
   }
   *{box-sizing:border-box}
-  body{
-    margin:0; font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-    background:linear-gradient(160deg,#fff7ef,#ffeedd); color:var(--ink);
-    line-height:1.6; padding-bottom:60px;
-  }
-  header{
-    text-align:center; padding:34px 16px 20px;
-    background:linear-gradient(135deg,var(--pri),var(--pri2));
-    color:#fff; border-radius:0 0 28px 28px; box-shadow:0 8px 24px rgba(255,107,107,.25);
-  }
-  header h1{margin:0; font-size:1.7rem;}
-  header p{margin:8px 0 0; opacity:.95; font-size:.95rem;}
-  .wrap{max-width:1100px; margin:0 auto; padding:0 16px;}
+  body{margin:0; font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    color:var(--ink); background:#f6f5fb; line-height:1.55; padding-bottom:60px;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 16px;}
 
-  .help{
-    background:#fff; border:2px dashed var(--pri2); border-radius:16px;
-    padding:14px 18px; margin:22px 0; font-size:.92rem; color:var(--soft);
-  }
-  .help b{color:var(--pri);}
+  header{text-align:center; color:#fff; padding:28px 16px 22px;
+    background:linear-gradient(135deg,#9b8cff,#6c5ce7); border-radius:0 0 26px 26px;}
+  header h1{margin:0; font-size:1.45rem;}
+  header p{margin:6px 0 0; opacity:.92; font-size:.9rem;}
 
-  /* Subway directions */
-  .subway{
-    background:#fff; border-radius:18px; padding:20px 22px; margin:20px 0;
-    box-shadow:0 4px 16px rgba(0,0,0,.05); border-left:6px solid var(--accent);
-  }
-  .subway h2{margin:0 0 6px; font-size:1.2rem;}
-  .subway .stn{color:var(--accent); font-weight:700;}
+  /* Tabs */
+  .tabs{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:18px 0;}
+  .tabs button{border:0; cursor:pointer; background:#fff; color:var(--soft);
+    padding:11px 18px; border-radius:12px; font-size:.98rem; font-weight:700;
+    box-shadow:0 2px 8px rgba(0,0,0,.05); transition:.15s; display:flex; align-items:center; gap:6px;}
+  .tabs button.active{background:var(--pri); color:#fff;}
+  .tabs .badge{background:rgba(255,255,255,.3); border-radius:999px; padding:1px 8px; font-size:.78rem;}
+  .tabs button:not(.active) .badge{background:#efedf8; color:var(--pri);}
 
-  /* Level switch */
-  .levelbar{
-    position:sticky; top:0; z-index:30; display:flex; gap:8px; justify-content:center;
-    padding:12px; margin:18px 0; background:rgba(255,247,239,.92);
-    backdrop-filter:blur(6px); border-radius:14px;
-  }
-  .levelbar button{
-    border:0; cursor:pointer; padding:10px 20px; border-radius:999px;
-    font-size:1rem; font-weight:700; background:#fff; color:var(--soft);
-    box-shadow:0 2px 8px rgba(0,0,0,.08); transition:.15s;
-  }
-  .levelbar button.active{background:var(--pri); color:#fff; transform:translateY(-1px);}
+  /* Controls */
+  .controls{display:flex; align-items:center; justify-content:flex-end; gap:14px;
+    flex-wrap:wrap; font-size:.84rem; color:var(--soft); margin-bottom:10px;}
+  .controls label{display:flex; align-items:center; gap:7px;}
+  .controls input[type=range]{accent-color:var(--pri);}
+  .controls select{border:1px solid var(--line); border-radius:8px; padding:4px 8px; color:var(--ink);}
 
-  /* Cards */
-  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:18px;}
-  .card{
-    background:var(--card); border-radius:20px; padding:18px 18px 20px;
-    box-shadow:0 4px 18px rgba(0,0,0,.06); border:1px solid var(--line);
-    display:flex; flex-direction:column; transition:.18s;
-  }
-  .card:hover{transform:translateY(-3px); box-shadow:0 10px 26px rgba(0,0,0,.10);}
-  .card .emoji{font-size:2.1rem;}
-  .card h3{margin:6px 0 2px; font-size:1.15rem;}
-  .card .en{color:var(--soft); font-size:.86rem; margin-bottom:8px;}
-  .tag{
-    display:inline-block; align-self:flex-start; font-size:.74rem; font-weight:700;
-    background:#fff0e6; color:var(--pri); padding:3px 10px; border-radius:999px; margin-bottom:10px;
-  }
-  .tag.extra{background:#e6fbef; color:#2f9e57;}
-  .dir{
-    font-size:.82rem; color:var(--soft); background:#f4f8ff; border-radius:10px;
-    padding:8px 10px; margin-bottom:12px;
-  }
-  .dir b{color:var(--accent);}
-  .sentences{margin-top:auto;}
-  .sentence{
-    background:#fbf7f2; border-radius:12px; padding:9px 12px; margin-bottom:8px;
-    font-size:1.02rem;
-  }
-  .word{cursor:pointer; border-radius:5px; padding:0 1px; transition:background .12s;}
-  .word:hover{background:#ffe3a3;}
-  .word.has:hover{background:#ffd6d6;}
+  .secTitle{display:flex; align-items:center; gap:10px; margin:6px 0 4px; font-size:1.2rem; font-weight:800;}
+  .secTitle .cnt{background:var(--pri); color:#fff; font-size:.74rem; padding:2px 9px; border-radius:999px;}
+  .secDesc{color:var(--soft); font-size:.88rem; margin:0 0 14px;}
 
-  /* Popup */
-  #pop{
-    position:fixed; z-index:99; display:none; background:#2b2440; color:#fff;
-    padding:10px 14px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.3);
-    font-size:.95rem; max-width:240px;
-  }
-  #pop .pw{font-weight:700; font-size:1.05rem;}
-  #pop .pk{color:#ffd6a3; margin-top:2px;}
-  #pop .spk{
-    margin-top:8px; cursor:pointer; background:var(--accent); color:#fff; border:0;
-    border-radius:8px; padding:5px 12px; font-size:.85rem; font-weight:700;
-  }
-  #pop:after{
-    content:""; position:absolute; top:100%; left:20px;
-    border:8px solid transparent; border-top-color:#2b2440;
-  }
-  footer{text-align:center; color:var(--soft); font-size:.8rem; margin-top:30px;}
+  /* Filter pills */
+  .pills{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:10px;}
+  .pills button{border:0; cursor:pointer; background:#fff; color:var(--soft);
+    padding:7px 14px; border-radius:999px; font-weight:700; font-size:.86rem;
+    box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .pills.level button.active{background:var(--sorry); color:#fff;}
+  .pills.cat button.active{background:var(--pri); color:#fff;}
+
+  /* Card grid */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; margin-top:6px;}
+  .card{border-radius:18px; padding:16px; display:flex; flex-direction:column;
+    box-shadow:0 3px 12px rgba(0,0,0,.05); position:relative; min-height:215px;}
+  .card .top{display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;}
+  .card .lbl{font-size:.68rem; font-weight:800; letter-spacing:.04em; color:var(--pri);
+    background:#fff; padding:2px 8px; border-radius:6px;}
+  .card .listen{font-size:.78rem; font-weight:700; color:var(--soft); cursor:pointer; background:none; border:0;}
+  .card .emoji{font-size:2.1rem; text-align:center; margin:4px 0;}
+  .card .en{font-weight:800; font-size:1.06rem;}
+  .card .ko{color:var(--soft); font-style:italic; font-size:.86rem; margin-top:2px;}
+  .play{position:absolute; right:14px; width:38px; height:38px; border-radius:50%;
+    border:0; cursor:pointer; background:var(--pri); color:#fff; font-size:1rem;
+    box-shadow:0 3px 8px rgba(108,92,231,.4);}
+  .sent-row{position:relative; padding-right:46px; margin-top:6px;}
+  .addBtn{margin-top:14px; border:0; cursor:pointer; width:100%; padding:9px;
+    border-radius:10px; font-weight:700; font-size:.86rem; background:#fff; color:var(--pri);
+    box-shadow:inset 0 0 0 1.5px var(--line);}
+  .addBtn.on{background:var(--warn); color:#fff; box-shadow:none;}
+
+  .card.good{background:var(--good-bg);} .card.good .lbl{color:var(--good);}
+  .card.good .play{background:var(--good); box-shadow:0 3px 8px rgba(55,178,77,.35);}
+  .card.sorry{background:var(--sorry-bg);} .card.sorry .lbl{color:var(--sorry);}
+  .card.sorry .play{background:var(--sorry); box-shadow:0 3px 8px rgba(240,101,149,.35);}
+
+  /* Practice */
+  .colTitles{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:10px;}
+  .colTitles div{background:var(--pri); color:#fff; text-align:center; font-weight:700;
+    padding:9px; border-radius:10px; font-size:.92rem;}
+  .pcard{background:#fff;}
+  .pcard .mic{display:block; margin:8px auto 4px; width:52px; height:52px; border-radius:50%;
+    border:0; cursor:pointer; background:var(--pri); color:#fff; font-size:1.3rem;
+    box-shadow:0 3px 10px rgba(108,92,231,.4);}
+  .pcard .mic.rec{background:#fa5252; animation:pulse 1s infinite;}
+  @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+  .pcard .hint{text-align:center; font-size:.74rem; color:var(--soft);}
+  .pcard .score{text-align:center; font-size:.78rem; margin-top:6px; font-weight:700;}
+  .pcard .score b{color:var(--pri);}
+  .pcard .heard{text-align:center; font-size:.74rem; color:var(--soft); margin-top:4px; min-height:14px;}
+  .pcard .rm{position:absolute; top:10px; right:12px; border:0; background:none; cursor:pointer;
+    color:#cdc8db; font-size:1.1rem;}
+  .empty{text-align:center; color:var(--soft); padding:40px 10px; grid-column:1/-1;}
+  .barWrap{background:#ece9f5; height:7px; border-radius:9px; overflow:hidden; margin:3px 0 0;}
+  .bar{height:100%; background:var(--good); width:0;}
+  .hideTab{display:none;}
+  .note{font-size:.8rem; color:var(--soft); text-align:center; margin-top:18px;}
+  .note a{color:var(--pri);}
 </style>
 </head>
 <body>
 <header>
-  <h1>🏙️ 우리 동네 영어 가이드</h1>
-  <p>Our Town English Guide · 부산 덕천 (Deokcheon, Busan)</p>
+  <h1>🎈 재미있고 다양한 활동을 친구에게 제안해봐요!</h1>
+  <p>듣고 따라 말해 보아요 · Listen &amp; Repeat &amp; Speak</p>
 </header>
 
 <div class="wrap">
-  <div class="help">
-    💡 <b>사용법</b> : 문장 속 <b>영어 단어를 클릭</b>하면 ① 발음을 들을 수 있고 ② 한글 뜻이 나와요!
-    위의 <b>초급 · 중급 · 고급</b> 버튼으로 문장 수준을 바꿀 수 있어요.
+  <div class="tabs" id="tabs">
+    <button data-tab="suggest" class="active">💬 권유하는 문장 <span class="badge" id="b-suggest"></span></button>
+    <button data-tab="pos">👍 긍정 대답 <span class="badge" id="b-pos"></span></button>
+    <button data-tab="neg">🙏 부정 대답 <span class="badge" id="b-neg"></span></button>
+    <button data-tab="practice">🎤 내 문장 연습 <span class="badge" id="b-practice"></span></button>
   </div>
 
-  <div class="subway">
-    <h2>🚇 학교 앞 지하철역에서 가는 길</h2>
-    <p>우리 학교 바로 앞은 <span class="stn">덕천역 (Deokcheon Station, 2·3호선)</span> 이에요.
-    아래 가게들은 모두 덕천역 주변 상가에 모여 있어요.
-    역에서 나와 <b>덕천중앙로 / 덕천 먹자골목</b> 쪽으로 걸어가면 대부분 <b>도보 3~10분</b> 안에 도착할 수 있어요.
-    각 카드의 파란 칸에 가게별 가는 길이 적혀 있어요.</p>
-    <p style="font-size:.8rem;color:var(--soft);margin-bottom:0;">
-    ※ 출구 번호와 도보 시간은 <b>예시</b>예요. 실제 자료를 만들 때는 직접 한 번 확인해서 수정해 주세요.</p>
+  <div class="controls">
+    <label>🐢 말하기 속도
+      <input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="0.85" />
+    </label>
+    <label>🔊 음성 <select id="voice"></select></label>
   </div>
 
-  <div class="levelbar">
-    <button data-lv="beginner" class="active">🟢 초급</button>
-    <button data-lv="intermediate">🟡 중급</button>
-    <button data-lv="advanced">🔴 고급</button>
-  </div>
+  <!-- SUGGEST -->
+  <section id="tab-suggest">
+    <div class="secTitle">💬 권유하는 문장 <span class="cnt" id="cnt-suggest"></span></div>
+    <p class="secDesc">친구에게 같이 하자고 제안하는 표현이에요. 난이도와 활동 종류를 골라보세요. 🌟 로 연습 목록에 담아보세요.</p>
+    <div class="pills level" id="lvPills">
+      <button data-lv="beginner" class="active">초급</button>
+      <button data-lv="intermediate">중급</button>
+      <button data-lv="advanced">고급</button>
+    </div>
+    <div class="pills cat" id="catPills"></div>
+    <div class="grid" id="grid-suggest"></div>
+  </section>
 
-  <div class="grid" id="grid"></div>
+  <!-- POSITIVE -->
+  <section id="tab-pos" class="hideTab">
+    <div class="secTitle">👍 좋아요! 긍정 대답 <span class="cnt" id="cnt-pos"></span></div>
+    <p class="secDesc">권유에 기분 좋게 대답하는 표현이에요. 🌟 로 연습 목록에 담아보세요.</p>
+    <div class="grid" id="grid-pos"></div>
+  </section>
 
-  <footer>
-    <p>만든 자료 · Our Town English Guide — 단어를 클릭해 발음과 뜻을 확인하세요 🔊</p>
-  </footer>
-</div>
+  <!-- NEGATIVE -->
+  <section id="tab-neg" class="hideTab">
+    <div class="secTitle">🙏 미안해! 거절 대답 <span class="cnt" id="cnt-neg"></span></div>
+    <p class="secDesc">권유를 정중하게 거절하는 표현이에요. 🌟 로 연습 목록에 담아보세요.</p>
+    <div class="grid" id="grid-neg"></div>
+  </section>
 
-<div id="pop">
-  <div class="pw" id="popWord"></div>
-  <div class="pk" id="popKo"></div>
-  <button class="spk" id="popSpk">🔊 다시 듣기</button>
+  <!-- PRACTICE -->
+  <section id="tab-practice" class="hideTab">
+    <div class="secTitle">🎤 내 문장 연습 <span class="cnt" id="cnt-practice"></span></div>
+    <p class="secDesc">🎤 로 고른 문장을 마이크에 말해 정확도를 측정해요. 왼쪽은 내가 제안할 문장, 오른쪽은 내 대답이에요.</p>
+    <div class="colTitles"><div>🗣️ 내가 제안할 문장</div><div>💗 내 대답</div></div>
+    <div class="grid" id="grid-practice" style="grid-template-columns:1fr 1fr;"></div>
+  </section>
+
+  <p class="note">📌 모든 학교에서 쓸 수 있는 일반 활동 표현이에요. 연습 기록은 이 기기에 저장돼요. ·
+    <a href="town-guide.html">우리 동네 가이드 보기 →</a></p>
 </div>
 
 <script>
-/* ============ 단어 사전 (영어 → 한글 뜻) ============ */
-const DICT = {
-  "you":"너는 / 당신은","can":"~할 수 있다","here":"여기서","and":"그리고","or":"또는",
-  "the":"그","a":"하나의","at":"~에서","of":"~의","for":"~을 위한","to":"~하기 위해",
-  "in":"~안에서","on":"~위에","with":"~와 함께","your":"너의","this":"이","too":"또한","more":"더 많은",
-  "buy":"사다","many":"많은","cheap":"싼","things":"물건들","find":"찾다","pens":"펜",
-  "cups":"컵","toys":"장난감","useful":"유용한","low":"낮은","price":"가격","different":"다양한",
-  "items":"물건","home":"집","purchase":"구매하다","wide":"넓은","variety":"다양함",
-  "affordable":"값이 알맞은","shop":"쇼핑하다","household":"가정용의","goods":"물품",
-  "stationery":"문구류","snacks":"간식","cute":"귀여운","notes":"공책 / 노트","nice":"멋진",
-  "gifts":"선물","small":"작은","lovely":"사랑스러운","cards":"카드","friends":"친구들",
-  "browse":"둘러보다","adorable":"아주 귀여운","unique":"독특한","pick":"고르다","out":"골라내다",
-  "special":"특별한","present":"선물","someone":"누군가","makeup":"화장(품)","soap":"비누",
-  "skin":"피부","care":"관리","beauty":"미용","products":"제품","try":"해보다","explore":"둘러보다",
-  "cosmetics":"화장품","sample":"시험삼아 써보다","skincare":"스킨케어","before":"~전에","buying":"사는 것",
-  "take":"(사진을) 찍다","fun":"재미있는","photos":"사진","make":"만들다","print":"인쇄하다",
-  "pictures":"사진","right":"바로","away":"즉시","capture":"담다 / 포착하다","moments":"순간들",
-  "photo":"사진","booth":"부스","decorate":"꾸미다","instantly":"즉시","sing":"노래하다",
-  "songs":"노래들","song":"노래","popular":"인기 있는","pay":"지불하다","coins":"동전들",
-  "each":"각각의","favorite":"가장 좋아하는","private":"개인의","room":"방","insert":"넣다",
-  "choose":"고르다","eat":"먹다","burgers":"햄버거","drink":"마시다","soda":"탄산음료",
-  "fries":"감자튀김","order":"주문하다","meal":"식사","set":"세트","enjoy":"즐기다",
-  "juicy":"육즙이 많은","crispy":"바삭한","combo":"세트 메뉴","chicken":"치킨 / 닭고기","fried":"튀긴",
-  "tasty":"맛있는","share":"나눠 먹다","bucket":"한 통","sandwiches":"샌드위치","sandwich":"샌드위치",
-  "bread":"빵","vegetables":"채소","own":"자신만의","fresh":"신선한","sauce":"소스","sauces":"소스들",
-  "customize":"내 맘대로 만들다","select":"선택하다","korean":"한국의","food":"음식","have":"먹다 / 가지다",
-  "warm":"따뜻한","dishes":"요리","rice":"밥 / 쌀","home-style":"집밥 같은","hearty":"푸짐한",
-  "side":"곁들이 (반찬)","yummy":"맛있는","delicious":"맛있는","local":"동네의 / 지역의",
-  "savor":"음미하다","taste":"맛보다","street":"길거리","drinks":"음료들","get":"사다 / 얻다",
-  "water":"물","ice":"얼음","cream":"크림","lunch":"점심","boxes":"상자들","bills":"요금 / 공과금",
-  "grab":"집다 / 사다","quick":"빠른","meals":"식사들","use":"사용하다","atm":"현금 인출기",
-  "hot":"뜨거운 / 핫","dogs":"(핫)도그","dog":"도그","add":"추가하다","sugar":"설탕","top":"위",
-  "cheese":"치즈","sausage":"소시지","inside":"안에","corn":"옥수수","potato":"감자",
-  "tteokbokki":"떡볶이","spicy":"매운","sweet":"달콤한","fruit":"과일","fruits":"과일들",
-  "candy":"사탕","crunchy":"바삭한","candied":"설탕에 졸인","flavors":"맛 / 종류","flavor":"맛",
-  "cake":"케이크","parties":"파티",
-  "kimchi":"김치","bibimbap":"비빔밥","pot":"솥 / 냄비","stone":"돌",
-  "sizzling":"지글지글한","savory":"고소한 / 짭짤한",
-  "run":"달리다","play":"놀다","ride":"타다","bike":"자전거","games":"게임 / 놀이",
-  "grass":"잔디","exercise":"운동하다","outside":"밖에서","air":"공기","path":"길 / 산책로",
-  "read":"읽다","books":"책들","book":"책","borrow":"빌리다","quietly":"조용히",
-  "study":"공부하다","interesting":"흥미로운","do":"하다","homework":"숙제",
-  "cookies":"쿠키","soft":"부드러운","freshly":"갓 (만든)","baked":"구운","pastries":"빵 / 페이스트리",
-  "cakes":"케이크들","see":"보다","animals":"동물들","pet":"반려동물","cats":"고양이들","watch":"보다",
-  "movies":"영화들","popcorn":"팝콘","big":"큰","screen":"화면 / 스크린","exciting":"신나는",
-  "huge":"거대한","cold":"차가운","jump":"점프하다","slides":"미끄럼틀","ball":"공","pool":"풀장",
-  "blocks":"블록","safely":"안전하게","lots":"아주 많이"
-};
-
-/* ============ 가게 데이터 ============ */
-const SHOPS = [
-  {emoji:"🧺", ko:"다이소 부산덕천점", en:"Daiso", type:"생활용품 / 천원샵",
-   dir:"덕천역에서 나와 중앙상가 쪽으로 <b>도보 약 5분</b>",
-   beginner:["You can buy many cheap things.","You can find pens, cups, and toys."],
-   intermediate:["You can buy useful things at a low price.","You can find many different items for your home."],
-   advanced:["You can purchase a wide variety of affordable items.","You can shop for household goods, stationery, and snacks."]},
-
-  {emoji:"🎁", ko:"아트박스 부산덕천점", en:"Artbox", type:"문구 / 팬시 / 선물",
-   dir:"덕천역 중앙로를 따라 <b>도보 약 5분</b>",
-   beginner:["You can buy cute pens and notes.","You can find nice gifts here."],
-   intermediate:["You can buy cute stationery and small gifts.","You can find lovely cards for your friends."],
-   advanced:["You can browse adorable stationery and unique gifts.","You can pick out a special present for someone."]},
-
-  {emoji:"💄", ko:"올리브영 덕천중앙점", en:"Olive Young", type:"화장품 / 헬스 & 뷰티",
-   dir:"덕천중앙로 큰길가, <b>도보 약 4분</b>",
-   beginner:["You can buy makeup here.","You can find soap and skin care."],
-   intermediate:["You can buy makeup and beauty products.","You can try many skin care items."],
-   advanced:["You can explore cosmetics and beauty products.","You can sample skincare items before buying."]},
-
-  {emoji:"📸", ko:"인생네컷 덕천점", en:"Life Four Cuts", type:"즉석 사진 부스",
-   dir:"먹자골목 안쪽, <b>도보 약 6분</b>",
-   beginner:["You can take fun photos here.","You can make photos with your friends."],
-   intermediate:["You can take cute photos with your friends.","You can print your pictures right away."],
-   advanced:["You can capture fun moments in a photo booth.","You can print and decorate your photos instantly."]},
-
-  {emoji:"🎤", ko:"락휴코인노래방", en:"Lak Hue Coin Karaoke", type:"코인 노래방",
-   dir:"덕천 먹자골목 건물 2~3층, <b>도보 약 6분</b>",
-   beginner:["You can sing songs here.","You can sing with your friends."],
-   intermediate:["You can sing popular songs with friends.","You can pay coins for each song."],
-   advanced:["You can sing your favorite songs in a private room.","You can insert coins to choose more songs."]},
-
-  {emoji:"🍔", ko:"롯데리아 덕천점", en:"Lotteria", type:"햄버거 패스트푸드",
-   dir:"덕천역 사거리 큰길가, <b>도보 약 3분</b>",
-   beginner:["You can eat burgers here.","You can drink soda too."],
-   intermediate:["You can eat burgers and fries here.","You can order a meal set."],
-   advanced:["You can enjoy juicy burgers and crispy fries.","You can order a combo meal with a drink."]},
-
-  {emoji:"🍗", ko:"맘스터치 덕천점", en:"Mom's Touch", type:"버거 / 치킨",
-   dir:"중앙상가 거리, <b>도보 약 5분</b>",
-   beginner:["You can eat chicken burgers here.","You can eat fried chicken too."],
-   intermediate:["You can eat tasty chicken burgers here.","You can share fried chicken with friends."],
-   advanced:["You can enjoy crispy chicken burgers here.","You can share a bucket of fried chicken."]},
-
-  {emoji:"🥪", ko:"써브웨이 부산덕천점", en:"Subway", type:"샌드위치",
-   dir:"덕천중앙로 큰길가, <b>도보 약 4분</b>",
-   beginner:["You can eat sandwiches here.","You can pick your bread and vegetables."],
-   intermediate:["You can make your own sandwich here.","You can choose fresh vegetables and sauce."],
-   advanced:["You can customize your own sandwich here.","You can select fresh vegetables and tasty sauces."]},
-
-  {emoji:"🍚", ko:"우정 덕천점", en:"Woojung (Korean restaurant)", type:"한식 (김치볶음밥·돌솥비빔밥)",
-   dir:"덕천 먹자골목 안쪽, <b>도보 약 6분</b>",
-   beginner:["You can eat kimchi fried rice here.","You can eat hot pot bibimbap too."],
-   intermediate:["You can eat tasty kimchi fried rice here.","You can enjoy warm bibimbap in a stone pot."],
-   advanced:["You can enjoy savory kimchi fried rice here.","You can have sizzling bibimbap in a hot stone pot."]},
-
-  {emoji:"🍲", ko:"맛나집", en:"Matnajip (Tasty House)", type:"한식 / 분식",
-   dir:"덕천 먹자골목, <b>도보 약 6분</b>",
-   beginner:["You can eat yummy food here.","You can try Korean snacks."],
-   intermediate:["You can eat delicious Korean food here.","You can try local snacks too."],
-   advanced:["You can savor delicious local dishes here.","You can taste popular Korean street snacks."]},
-
-  {emoji:"🏪", ko:"지에스25 덕천점", en:"GS25", type:"편의점",
-   dir:"덕천역 출구 바로 근처, <b>도보 약 2분</b>",
-   beginner:["You can buy snacks and drinks here.","You can get water and ice cream."],
-   intermediate:["You can buy snacks, drinks, and lunch boxes.","You can pay your bills here too."],
-   advanced:["You can grab snacks, drinks, and quick meals.","You can use the ATM and pay bills here."]},
-
-  {emoji:"🌭", ko:"명랑시대쌀핫도그 덕천점", en:"Myungrang Rice Hot Dog", type:"쌀 핫도그",
-   dir:"중앙상가 거리, <b>도보 약 5분</b>",
-   beginner:["You can eat hot dogs here.","You can add sugar on top."],
-   intermediate:["You can eat crispy rice hot dogs.","You can choose cheese or sausage inside."],
-   advanced:["You can enjoy crispy rice corn dogs here.","You can pick cheese, sausage, or potato inside."]},
-
-  {emoji:"🥢", ko:"빨봉분식 덕천점", en:"Ppalbong Bunsik", type:"분식 / 떡볶이",
-   dir:"덕천 먹자골목, <b>도보 약 6분</b>",
-   beginner:["You can eat tteokbokki here.","You can eat hot snacks."],
-   intermediate:["You can eat spicy tteokbokki here.","You can try fried snacks too."],
-   advanced:["You can enjoy spicy tteokbokki and fried snacks.","You can try popular Korean street food here."]},
-
-  {emoji:"🍡", ko:"대단한탕후루 덕천점", en:"Daedanhan Tanghulu", type:"탕후루 (과일사탕)",
-   dir:"중앙상가 거리, <b>도보 약 5분</b>",
-   beginner:["You can eat sweet fruit candy here.","You can try tanghulu."],
-   intermediate:["You can eat sweet and crunchy tanghulu.","You can choose your favorite fruit."],
-   advanced:["You can enjoy sweet, crunchy candied fruit.","You can pick from many fresh fruits."]},
-
-  {emoji:"🍦", ko:"배스킨라빈스 부산덕천점", en:"Baskin Robbins", type:"아이스크림",
-   dir:"덕천중앙로 큰길가, <b>도보 약 4분</b>",
-   beginner:["You can eat ice cream here.","You can pick many flavors."],
-   intermediate:["You can eat ice cream with many flavors.","You can buy an ice cream cake."],
-   advanced:["You can enjoy many delicious ice cream flavors.","You can order an ice cream cake for parties."]},
-
-  {emoji:"🏞️", ko:"공원 / 놀이터", en:"Park / Playground", type:"➕ 추가 장소", group:"extra",
-   dir:"우리 동네 공원 위치를 적어 보세요",
-   beginner:["You can run and play here.","You can ride a bike too."],
-   intermediate:["You can play games with your friends.","You can run on the grass and ride a bike."],
-   advanced:["You can play games and exercise outside.","You can enjoy fresh air and ride a bike on the path."]},
-
-  {emoji:"📚", ko:"도서관", en:"Library", type:"➕ 추가 장소", group:"extra",
-   dir:"우리 동네 도서관 위치를 적어 보세요",
-   beginner:["You can read many books here.","You can borrow books too."],
-   intermediate:["You can read fun books quietly here.","You can borrow books and study."],
-   advanced:["You can read interesting books quietly.","You can borrow books and do your homework."]},
-
-  {emoji:"🥐", ko:"빵집 / 베이커리", en:"Bakery", type:"➕ 추가 장소", group:"extra",
-   dir:"우리 동네 빵집 위치를 적어 보세요",
-   beginner:["You can buy bread here.","You can eat sweet cake too."],
-   intermediate:["You can buy fresh bread and cookies.","You can eat soft cake here."],
-   advanced:["You can buy freshly baked bread and pastries.","You can choose soft cakes and sweet cookies."]},
-
-  {emoji:"🐶", ko:"펫샵 / 동물용품점", en:"Pet Shop", type:"➕ 추가 장소", group:"extra",
-   dir:"우리 동네 펫샵 위치를 적어 보세요",
-   beginner:["You can see cute animals here.","You can buy pet food too."],
-   intermediate:["You can see cute dogs and cats here.","You can buy toys for your pet."],
-   advanced:["You can watch adorable animals here.","You can buy food and toys for your pet."]},
-
-  {emoji:"🎬", ko:"영화관", en:"Movie Theater", type:"➕ 추가 장소", group:"extra",
-   dir:"우리 동네 영화관 위치를 적어 보세요",
-   beginner:["You can watch movies here.","You can eat popcorn too."],
-   intermediate:["You can watch fun movies on a big screen.","You can eat popcorn and drink soda."],
-   advanced:["You can watch exciting movies on a huge screen.","You can enjoy popcorn and cold drinks."]},
-
-  {emoji:"🎈", ko:"키즈카페", en:"Kids Café", type:"➕ 추가 장소", group:"extra",
-   dir:"우리 동네 키즈카페 위치를 적어 보세요",
-   beginner:["You can play fun games here.","You can run and jump too."],
-   intermediate:["You can play on slides and in the ball pool.","You can run, jump, and have fun."],
-   advanced:["You can enjoy slides, blocks, and games here.","You can play safely and have lots of fun."]}
+/* ===================== 데이터 ===================== */
+const CATS = [
+  {id:"all",  name:"전체",        emoji:"🌈"},
+  {id:"sport",name:"운동·스포츠", emoji:"🏀"},
+  {id:"indoor",name:"실내 놀이",  emoji:"🎲"},
+  {id:"food", name:"먹거리",      emoji:"🍡"},
+  {id:"out",  name:"야외 나들이", emoji:"⛲"}
 ];
 
-/* ============ 렌더링 ============ */
-let currentLevel = "beginner";
-const grid = document.getElementById("grid");
+const SUGGEST = [
+  {cat:"sport", emoji:"🏊",
+   beginner:{en:"Let's go swimming.", ko:"수영하러 가자."},
+   intermediate:{en:"Let's go swimming today.", ko:"오늘 수영하러 가자."},
+   advanced:{en:"Let's go swimming at the pool today.", ko:"오늘 수영장에 수영하러 가자."}},
+  {cat:"sport", emoji:"⚽",
+   beginner:{en:"Let's play soccer.", ko:"축구 하자."},
+   intermediate:{en:"Let's play soccer outside.", ko:"밖에서 축구 하자."},
+   advanced:{en:"Let's play soccer at the park after school.", ko:"방과 후에 공원에서 축구 하자."}},
+  {cat:"sport", emoji:"🚲",
+   beginner:{en:"Let's ride bikes.", ko:"자전거 타자."},
+   intermediate:{en:"Let's ride bikes together.", ko:"같이 자전거 타자."},
+   advanced:{en:"Let's ride bikes along the river.", ko:"강을 따라 자전거 타자."}},
+  {cat:"sport", emoji:"🏀",
+   beginner:{en:"Let's play basketball.", ko:"농구 하자."},
+   intermediate:{en:"Let's play basketball after lunch.", ko:"점심 먹고 농구 하자."},
+   advanced:{en:"Let's play basketball at the gym after lunch.", ko:"점심 먹고 체육관에서 농구 하자."}},
 
-function makeSentence(text){
-  const div = document.createElement("div");
-  div.className = "sentence";
-  text.split(" ").forEach((tok,i)=>{
-    const clean = tok.toLowerCase().replace(/[^a-z\-']/g,"");
-    const span = document.createElement("span");
-    span.className = "word" + (DICT[clean] ? " has":"");
-    span.textContent = tok;
-    span.dataset.w = clean;
-    div.appendChild(span);
-    div.appendChild(document.createTextNode(" "));
-  });
-  return div;
+  {cat:"indoor", emoji:"🎲",
+   beginner:{en:"Let's play a board game.", ko:"보드게임 하자."},
+   intermediate:{en:"Let's play a fun board game.", ko:"재미있는 보드게임 하자."},
+   advanced:{en:"Let's play a fun board game at my house.", ko:"우리 집에서 재미있는 보드게임 하자."}},
+  {cat:"indoor", emoji:"📚",
+   beginner:{en:"Let's read comic books.", ko:"만화책 읽자."},
+   intermediate:{en:"Let's read comic books together.", ko:"같이 만화책 읽자."},
+   advanced:{en:"Let's read funny comic books at the library.", ko:"도서관에서 웃긴 만화책 읽자."}},
+  {cat:"indoor", emoji:"🎨",
+   beginner:{en:"Let's draw pictures.", ko:"그림 그리자."},
+   intermediate:{en:"Let's draw pictures together.", ko:"같이 그림 그리자."},
+   advanced:{en:"Let's draw pictures with crayons.", ko:"크레용으로 그림 그리자."}},
+  {cat:"indoor", emoji:"🎮",
+   beginner:{en:"Let's play games.", ko:"게임 하자."},
+   intermediate:{en:"Let's play video games.", ko:"비디오 게임 하자."},
+   advanced:{en:"Let's play video games at my house.", ko:"우리 집에서 비디오 게임 하자."}},
+
+  {cat:"food", emoji:"🍢",
+   beginner:{en:"Let's eat tteokbokki.", ko:"떡볶이 먹자."},
+   intermediate:{en:"Let's eat spicy tteokbokki.", ko:"매운 떡볶이 먹자."},
+   advanced:{en:"Let's eat spicy tteokbokki after school.", ko:"방과 후에 매운 떡볶이 먹자."}},
+  {cat:"food", emoji:"🍦",
+   beginner:{en:"Let's get ice cream.", ko:"아이스크림 먹자."},
+   intermediate:{en:"Let's get some ice cream.", ko:"아이스크림 좀 먹자."},
+   advanced:{en:"Let's get sweet ice cream after lunch.", ko:"점심 먹고 달콤한 아이스크림 먹자."}},
+  {cat:"food", emoji:"🍕",
+   beginner:{en:"Let's eat pizza.", ko:"피자 먹자."},
+   intermediate:{en:"Let's eat hot pizza.", ko:"따뜻한 피자 먹자."},
+   advanced:{en:"Let's eat hot cheese pizza together.", ko:"같이 따뜻한 치즈 피자 먹자."}},
+  {cat:"food", emoji:"🍪",
+   beginner:{en:"Let's buy snacks.", ko:"간식 사자."},
+   intermediate:{en:"Let's buy some snacks.", ko:"간식 좀 사자."},
+   advanced:{en:"Let's buy some snacks at the store.", ko:"가게에서 간식 좀 사자."}},
+
+  {cat:"out", emoji:"🏞️",
+   beginner:{en:"Let's go to the park.", ko:"공원에 가자."},
+   intermediate:{en:"Let's go to the park today.", ko:"오늘 공원에 가자."},
+   advanced:{en:"Let's go to the park and play.", ko:"공원에 가서 놀자."}},
+  {cat:"out", emoji:"🎬",
+   beginner:{en:"Let's go to the movies.", ko:"영화 보러 가자."},
+   intermediate:{en:"Let's go to the movies tonight.", ko:"오늘 밤 영화 보러 가자."},
+   advanced:{en:"Let's go to the movies this weekend.", ko:"이번 주말에 영화 보러 가자."}},
+  {cat:"out", emoji:"🛍️",
+   beginner:{en:"Let's go shopping.", ko:"쇼핑하러 가자."},
+   intermediate:{en:"Let's go shopping today.", ko:"오늘 쇼핑하러 가자."},
+   advanced:{en:"Let's go shopping at the mall.", ko:"쇼핑몰에 쇼핑하러 가자."}},
+  {cat:"out", emoji:"🦁",
+   beginner:{en:"Let's go to the zoo.", ko:"동물원에 가자."},
+   intermediate:{en:"Let's go to the zoo together.", ko:"같이 동물원에 가자."},
+   advanced:{en:"Let's go to the zoo and see animals.", ko:"동물원에 가서 동물 보자."}}
+];
+
+const POS = [
+  {emoji:"😄", en:"Sounds good.",      ko:"좋아."},
+  {emoji:"👍", en:"Sure!",            ko:"당연하지!"},
+  {emoji:"🤩", en:"That sounds fun!",  ko:"재미있겠다!"},
+  {emoji:"🙌", en:"Okay, let's go!",   ko:"좋아, 가자!"},
+  {emoji:"💡", en:"Great idea!",       ko:"좋은 생각이야!"},
+  {emoji:"❤️", en:"I'd love to!",      ko:"정말 좋아!"}
+];
+const NEG = [
+  {emoji:"😅", en:"Sorry, but I'm busy.",     ko:"미안하지만, 나는 바빠."},
+  {emoji:"😴", en:"Sorry, but I'm tired.",    ko:"미안하지만, 나는 피곤해."},
+  {emoji:"🙏", en:"Sorry, maybe next time.",  ko:"미안, 다음에 하자."},
+  {emoji:"😣", en:"Sorry, I can't right now.",ko:"미안, 지금은 안 돼."},
+  {emoji:"⏰", en:"Maybe later.",             ko:"나중에 하자."},
+  {emoji:"😐", en:"I don't feel like it.",    ko:"별로 안 내켜."}
+];
+
+/* ===================== 상태 ===================== */
+let curLevel = "beginner", curCat = "all";
+const store = {
+  list: JSON.parse(localStorage.getItem("tt_list")||"[]"),   // [{id,en,ko,kind}]
+  score: JSON.parse(localStorage.getItem("tt_score")||"{}")  // id -> {best,count}
+};
+function save(){ localStorage.setItem("tt_list",JSON.stringify(store.list));
+  localStorage.setItem("tt_score",JSON.stringify(store.score)); }
+const inList = id => store.list.some(x=>x.id===id);
+
+/* ===================== 음성 ===================== */
+let voices=[], chosen=null;
+const voiceSel=document.getElementById("voice"), rateEl=document.getElementById("rate");
+function loadVoices(){
+  voices = speechSynthesis.getVoices().filter(v=>v.lang.startsWith("en"));
+  voiceSel.innerHTML="";
+  voices.forEach((v,i)=>{ const o=document.createElement("option"); o.value=i; o.textContent=v.name; voiceSel.appendChild(o); });
+  const pref = voices.findIndex(v=>/Google US English/i.test(v.name));
+  const idx = pref>=0?pref:0; voiceSel.value=idx; chosen=voices[idx]||null;
 }
-
-function render(){
-  grid.innerHTML = "";
-  SHOPS.forEach(s=>{
-    const card = document.createElement("div");
-    card.className = "card";
-    card.innerHTML = `
-      <div class="emoji">${s.emoji}</div>
-      <h3>${s.ko}</h3>
-      <div class="en">${s.en}</div>
-      <span class="tag${s.group==='extra'?' extra':''}">${s.type}</span>
-      <div class="dir">📍 ${s.dir}</div>
-      <div class="sentences"></div>`;
-    const box = card.querySelector(".sentences");
-    s[currentLevel].forEach(t=> box.appendChild(makeSentence(t)));
-    grid.appendChild(card);
-  });
-}
-render();
-
-/* ============ 레벨 버튼 ============ */
-document.querySelectorAll(".levelbar button").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    document.querySelector(".levelbar button.active").classList.remove("active");
-    btn.classList.add("active");
-    currentLevel = btn.dataset.lv;
-    render();
-  });
-});
-
-/* ============ 발음 + 뜻 팝업 ============ */
-const pop = document.getElementById("pop");
-const popWord = document.getElementById("popWord");
-const popKo = document.getElementById("popKo");
-let lastWord = "";
-
-function speak(word){
-  if(!("speechSynthesis" in window)) return;
+loadVoices(); speechSynthesis.onvoiceschanged=loadVoices;
+voiceSel.onchange=()=> chosen=voices[voiceSel.value];
+function speak(text){
+  if(!("speechSynthesis" in window))return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(word);
-  u.lang = "en-US"; u.rate = .85;
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-US"; u.rate=parseFloat(rateEl.value); if(chosen)u.voice=chosen;
   speechSynthesis.speak(u);
 }
 
-document.addEventListener("click",e=>{
-  const w = e.target.closest(".word");
-  if(w){
-    const word = w.dataset.w;
-    lastWord = word;
-    speak(word);
-    popWord.textContent = word;
-    popKo.textContent = DICT[word] ? "뜻: " + DICT[word] : "(사전에 없는 단어 — 발음만 들려줘요)";
-    pop.style.display = "block";
-    const r = w.getBoundingClientRect();
-    let left = r.left;
-    if(left + 250 > window.innerWidth) left = window.innerWidth - 255;
-    pop.style.left = Math.max(8,left) + "px";
-    pop.style.top = (r.top - pop.offsetHeight - 12) + "px";
-    e.stopPropagation();
-  } else if(!e.target.closest("#pop")){
-    pop.style.display = "none";
+/* ===================== 렌더 ===================== */
+function suggestId(i){ return "s"+i+"-"+curLevel; }
+
+function renderCatPills(){
+  const box=document.getElementById("catPills"); box.innerHTML="";
+  CATS.forEach(c=>{
+    const b=document.createElement("button");
+    b.textContent=c.emoji+" "+c.name;
+    if(c.id===curCat)b.classList.add("active");
+    b.onclick=()=>{curCat=c.id; renderCatPills(); renderSuggest();};
+    box.appendChild(b);
+  });
+}
+
+function addBtnHtml(id){
+  return `<button class="addBtn ${inList(id)?'on':''}" data-add="${id}">${inList(id)?'✓ 연습 목록에 있음':'🌟 연습 목록에 추가'}</button>`;
+}
+
+function renderSuggest(){
+  const grid=document.getElementById("grid-suggest"); grid.innerHTML="";
+  let n=0;
+  SUGGEST.forEach((s,i)=>{
+    if(curCat!=="all" && s.cat!==curCat) return;
+    n++;
+    const d=s[curLevel], id=suggestId(i);
+    const card=document.createElement("div"); card.className="card";
+    card.style.background = ["#eef0ff","#f4eefe","#fff6e6","#eafaf1","#fdeef3","#eaf4ff"][i%6];
+    card.innerHTML=`
+      <div class="top"><span class="lbl">CARD ${i+1}</span>
+        <button class="listen" data-say="${enc(d.en)}">듣기 ▶</button></div>
+      <div class="emoji">${s.emoji}</div>
+      <div class="sent-row">
+        <div class="en">${d.en}</div><div class="ko">${d.ko}</div>
+        <button class="play" data-say="${enc(d.en)}">🔈</button>
+      </div>
+      ${addBtnHtml(id)}`;
+    card.querySelector("[data-add]").onclick=()=>toggle(id,d.en,d.ko,"suggest");
+    grid.appendChild(card);
+  });
+  document.getElementById("cnt-suggest").textContent=n+"개";
+  bindSay(grid);
+}
+
+function renderReplies(arr, gridId, kind, cls, lbl){
+  const grid=document.getElementById(gridId); grid.innerHTML="";
+  arr.forEach((s,i)=>{
+    const id=kind+i;
+    const card=document.createElement("div"); card.className="card "+cls;
+    card.innerHTML=`
+      <div class="top"><span class="lbl">${lbl}</span>
+        <button class="listen" data-say="${enc(s.en)}">듣기 ▶</button></div>
+      <div class="emoji">${s.emoji}</div>
+      <div class="sent-row">
+        <div class="en">${s.en}</div><div class="ko">${s.ko}</div>
+        <button class="play" data-say="${enc(s.en)}">🔈</button>
+      </div>
+      ${addBtnHtml(id)}`;
+    card.querySelector("[data-add]").onclick=()=>toggle(id,s.en,s.ko,kind);
+    grid.appendChild(card);
+  });
+  bindSay(grid);
+}
+
+function renderPractice(){
+  const grid=document.getElementById("grid-practice"); grid.innerHTML="";
+  const left=store.list.filter(x=>x.kind==="suggest");
+  const right=store.list.filter(x=>x.kind!=="suggest");
+  const max=Math.max(left.length,right.length);
+  if(max===0){ grid.innerHTML='<div class="empty">아직 담은 문장이 없어요.<br>다른 탭에서 🌟 버튼으로 문장을 담아보세요!</div>'; }
+  for(let r=0;r<max;r++){
+    grid.appendChild(left[r]?pcard(left[r]):blank());
+    grid.appendChild(right[r]?pcard(right[r]):blank());
   }
+  bindSay(grid);
+}
+function blank(){const d=document.createElement("div"); return d;}
+function pcard(item){
+  const sc=store.score[item.id]||{best:0,count:0};
+  const card=document.createElement("div"); card.className="card pcard";
+  card.innerHTML=`
+    <button class="rm" data-rm="${item.id}">✕</button>
+    <div class="top"><span class="lbl">연습</span>
+      <button class="listen" data-say="${enc(item.en)}">듣기 ▶</button></div>
+    <div class="en" style="margin-top:4px;">${item.en}</div>
+    <div class="ko">${item.ko}</div>
+    <button class="mic" data-mic="${item.id}" title="마이크를 누르고 말해보세요">🎤</button>
+    <div class="hint">마이크를 누르고 말해보세요</div>
+    <div class="barWrap"><div class="bar" style="width:${sc.best}%"></div></div>
+    <div class="score">정확도 <b class="acc">${sc.best?sc.best+'%':'--'}</b> · 최고 ${sc.best?sc.best+'%':'--'} · 연습 ${sc.count}회</div>
+    <div class="heard"></div>`;
+  card.querySelector("[data-rm]").onclick=()=>{ toggle(item.id); };
+  card.querySelector("[data-mic]").onclick=()=>practice(item, card);
+  return card;
+}
+
+/* shared helpers */
+function enc(s){return s.replace(/"/g,"&quot;");}
+function bindSay(root){ root.querySelectorAll("[data-say]").forEach(b=> b.onclick=()=>speak(b.getAttribute("data-say"))); }
+
+function toggle(id,en,ko,kind){
+  if(inList(id)){ store.list=store.list.filter(x=>x.id!==id); }
+  else { store.list.push({id,en,ko,kind}); }
+  save(); refreshBadges(); renderSuggest();
+  renderReplies(POS,"grid-pos","p","good","GOOD");
+  renderReplies(NEG,"grid-neg","n","sorry","SORRY");
+  renderPractice();
+}
+
+/* ===================== 발음 연습 (음성인식) ===================== */
+const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
+function norm(t){return t.toLowerCase().replace(/[^a-z' ]/g,"").split(/\s+/).filter(Boolean);}
+function accuracy(target,said){
+  const t=norm(target), s=norm(said); if(!t.length)return 0;
+  const pool=[...s]; let hit=0;
+  t.forEach(w=>{const k=pool.indexOf(w); if(k>=0){hit++; pool.splice(k,1);} });
+  return Math.round(hit/t.length*100);
+}
+function practice(item, card){
+  if(!SR){ alert("이 브라우저는 음성 인식을 지원하지 않아요. 크롬에서 열어주세요!"); return; }
+  const mic=card.querySelector(".mic"), heard=card.querySelector(".heard");
+  const rec=new SR(); rec.lang="en-US"; rec.interimResults=false; rec.maxAlternatives=1;
+  mic.classList.add("rec"); heard.textContent="듣는 중...";
+  rec.start();
+  rec.onresult=e=>{
+    const said=e.results[0][0].transcript;
+    const acc=accuracy(item.en,said);
+    const sc=store.score[item.id]||{best:0,count:0};
+    sc.count++; sc.best=Math.max(sc.best,acc); store.score[item.id]=sc; save();
+    heard.textContent="🗣️ "+said;
+    card.querySelector(".acc").textContent=acc+"%";
+    card.querySelector(".bar").style.width=sc.best+"%";
+    card.querySelector(".score").innerHTML=`정확도 <b class="acc">${acc}%</b> · 최고 ${sc.best}% · 연습 ${sc.count}회`;
+  };
+  rec.onerror=ev=>{ heard.textContent="다시 시도해 주세요 ("+ev.error+")"; };
+  rec.onend=()=> mic.classList.remove("rec");
+}
+
+/* ===================== 탭 / 배지 ===================== */
+function refreshBadges(){
+  document.getElementById("b-suggest").textContent=SUGGEST.length;
+  document.getElementById("b-pos").textContent=POS.length;
+  document.getElementById("b-neg").textContent=NEG.length;
+  document.getElementById("b-practice").textContent=store.list.length;
+  document.getElementById("cnt-pos").textContent=POS.length+"개";
+  document.getElementById("cnt-neg").textContent=NEG.length+"개";
+  document.getElementById("cnt-practice").textContent=store.list.length+"개";
+}
+document.querySelectorAll("#lvPills button").forEach(b=>b.onclick=()=>{
+  document.querySelector("#lvPills .active").classList.remove("active");
+  b.classList.add("active"); curLevel=b.dataset.lv; renderSuggest();
 });
-document.getElementById("popSpk").addEventListener("click",()=> speak(lastWord));
+document.getElementById("tabs").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-tab]"); if(!b)return;
+  document.querySelector("#tabs .active").classList.remove("active"); b.classList.add("active");
+  ["suggest","pos","neg","practice"].forEach(t=>
+    document.getElementById("tab-"+t).classList.toggle("hideTab", t!==b.dataset.tab));
+  if(b.dataset.tab==="practice") renderPractice();
+});
+
+/* ===================== 시작 ===================== */
+renderCatPills();
+renderSuggest();
+renderReplies(POS,"grid-pos","p","good","GOOD");
+renderReplies(NEG,"grid-neg","n","sorry","SORRY");
+renderPractice();
+refreshBadges();
 </script>
 </body>
 </html>
